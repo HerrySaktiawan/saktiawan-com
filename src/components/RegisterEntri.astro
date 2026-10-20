@@ -1,0 +1,61 @@
+---
+import {
+  KOLEKSI,
+  STATUS_LABEL,
+  tanggalISO,
+  tanggalPendek,
+  urlEntri,
+  type Entri,
+} from '../lib/koleksi';
+
+interface Props {
+  entri: Entri[];
+  keterangan: string;
+  kosong?: string;
+}
+
+const { entri, keterangan, kosong = 'Belum ada entri.' } = Astro.props;
+---
+
+{
+  entri.length === 0 ? (
+    <p class="kosong">{kosong}</p>
+  ) : (
+    <table class="register">
+      <caption>{keterangan}</caption>
+      <thead>
+        <tr>
+          <th class="kol-nomor" scope="col">Nomor</th>
+          <th scope="col">Judul</th>
+          <th class="kol-koleksi" scope="col">Koleksi</th>
+          <th class="kol-rev" scope="col">Rev</th>
+          <th class="kol-tanggal" scope="col">Tanggal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {entri.map((e) => (
+          <tr>
+            <td class="kol-nomor mono">{e.data.nomor}</td>
+            <td class="kol-judul">
+              <a class="judul-entri" href={urlEntri(e)}>
+                {e.data.title}
+              </a>
+              <p class="ringkas">
+                {e.data.placeholder && <span class="penanda-contoh">Contoh. </span>}
+                {e.data.summary}
+              </p>
+            </td>
+            <td class="kol-koleksi">
+              {KOLEKSI[e.koleksi].label}
+              <span class="redup"> / {STATUS_LABEL[e.data.status]}</span>
+            </td>
+            <td class="kol-rev mono">{e.data.revision}</td>
+            <td class="kol-tanggal mono">
+              <time datetime={tanggalISO(e.data.date)}>{tanggalPendek(e.data.date)}</time>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}

@@ -1,0 +1,101 @@
+---
+import { render } from 'astro:content';
+import Dasar from '../../layouts/Dasar.astro';
+import {
+  KOLEKSI,
+  STATUS_LABEL,
+  NAMA_KOLEKSI,
+  ambilKoleksi,
+  tanggalISO,
+  tanggalPendek,
+} from '../../lib/koleksi';
+
+export async function getStaticPaths() {
+  const hasil = await Promise.all(
+    NAMA_KOLEKSI.map(async (koleksi) =>
+      (await ambilKoleksi(koleksi)).map((entri) => ({
+        params: { koleksi, slug: entri.id },
+        props: { entri },
+      })),
+    ),
+  );
+  return hasil.flat();
+}
+
+const { entri } = Astro.props;
+const { Content } = await render(entri);
+const { data } = entri;
+const info = KOLEKSI[entri.koleksi];
+---
+
+<Dasar
+  judul={data.title}
+  deskripsi={data.summary}
+  dokumen={data.title}
+  nomor={data.nomor}
+  revisi={data.revision}
+  tanggal={data.updated ?? data.date}
+  jenis="article"
+  diterbitkan={data.date}
+  diperbarui={data.updated}
+  noindex={data.placeholder}
+>
+  <article>
+    <header class="dok-kepala">
+      <p class="dok-nomor mono">
+        <a href={`/${entri.koleksi}`}>{info.label}</a> / {data.nomor}
+      </p>
+      <h1 class="dok-judul judul-kondensed">{data.title}</h1>
+      <p class="dok-ringkas">{data.summary}</p>
+      <dl class="dok-meta">
+        <div>
+          <dt>Nomor</dt>
+          <dd class="mono">{data.nomor}</dd>
+        </div>
+        <div>
+          <dt>Revisi</dt>
+          <dd class="mono">{data.revision}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>{STATUS_LABEL[data.status]}</dd>
+        </div>
+        <div>
+          <dt>Tanggal</dt>
+          <dd class="mono"><time datetime={tanggalISO(data.date)}>{tanggalPendek(data.date)}</time></dd>
+        </div>
+        {
+          data.updated && (
+            <div>
+              <dt>Diperbarui</dt>
+              <dd class="mono"><time datetime={tanggalISO(data.updated)}>{tanggalPendek(data.updated)}</time></dd>
+            </div>
+          )
+        }
+        {
+          data.tags.length > 0 && (
+            <div>
+              <dt>Topik</dt>
+              <dd>{data.tags.join(', ')}</dd>
+            </div>
+          )
+        }
+      </dl>
+    </header>
+
+    {
+      data.placeholder && (
+        <p class="peringatan-contoh">
+          <strong>Isi contoh.</strong> Entri ini hanya memperlihatkan format arsip. Fakta di dalamnya belum
+          dikonfirmasi dan halaman ini tidak diindeks mesin pencari.
+        </p>
+      )
+    }
+
+    <div class="dok-isi">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Dasar>

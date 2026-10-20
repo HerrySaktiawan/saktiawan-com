@@ -1,0 +1,137 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import BlokJudul from '../components/BlokJudul.astro';
+import { NAMA_KOLEKSI, KOLEKSI } from '../lib/koleksi';
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+  // Judul pada blok judul di kaki lembar; default: judul halaman.
+  dokumen?: string;
+  nomor?: string;
+  revisi?: string;
+  tanggal?: Date;
+  jenis?: 'website' | 'article';
+  diterbitkan?: Date;
+  diperbarui?: Date;
+  noindex?: boolean;
+}
+
+const {
+  judul,
+  deskripsi,
+  dokumen,
+  nomor,
+  revisi,
+  tanggal,
+  jenis = 'website',
+  diterbitkan,
+  diperbarui,
+  noindex = false,
+} = Astro.props;
+
+const NAMA = 'Herry Wahyu Saktiawan';
+const adaBeranda = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const judulLengkap = adaBeranda ? `${NAMA} | saktiawan.com` : `${judul} | saktiawan.com`;
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+
+const menu = [
+  ...NAMA_KOLEKSI.map((k) => ({ href: `/${k}`, label: KOLEKSI[k].label })),
+  { href: '/tentang', label: 'Tentang' },
+];
+const aktif = (href: string) =>
+  Astro.url.pathname === href || Astro.url.pathname.startsWith(`${href}/`);
+
+const jsonLd =
+  jenis === 'article'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: judul,
+        description: deskripsi,
+        datePublished: diterbitkan?.toISOString(),
+        dateModified: (diperbarui ?? diterbitkan)?.toISOString(),
+        author: { '@type': 'Person', name: NAMA, url: 'https://saktiawan.com' },
+        mainEntityOfPage: kanonik,
+        inLanguage: 'id',
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'saktiawan.com',
+        url: 'https://saktiawan.com',
+        inLanguage: 'id',
+        author: { '@type': 'Person', name: NAMA, url: 'https://saktiawan.com' },
+      };
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulLengkap}</title>
+    <meta name="description" content={deskripsi} />
+    <link rel="canonical" href={kanonik} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="saktiawan.com" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#eceeea" />
+
+    <meta property="og:site_name" content="saktiawan.com" />
+    <meta property="og:type" content={jenis} />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="lompat" href="#isi">Lompat ke isi</a>
+    <div class="lembar">
+      <div class="zona" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span>
+        <span>5</span><span>6</span><span>7</span><span>8</span>
+      </div>
+      <header class="kepala">
+        <a class="merek" href="/" aria-label="saktiawan.com, ke beranda">saktiawan.com</a>
+        <nav aria-label="Utama">
+          <ul class="menu">
+            {
+              menu.map((m) => (
+                <li>
+                  <a href={m.href} aria-current={aktif(m.href) ? 'page' : undefined}>
+                    {m.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <main id="isi">
+        <slot />
+      </main>
+
+      <footer>
+        <BlokJudul
+          dokumen={dokumen ?? judul}
+          nomor={nomor}
+          revisi={revisi}
+          tanggal={tanggal}
+        />
+        <div class="kaki">
+          <span>Disusun oleh {NAMA}</span>
+          <span><a href="/rss.xml">Umpan RSS</a></span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

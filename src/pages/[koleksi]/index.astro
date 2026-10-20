@@ -1,0 +1,32 @@
+---
+import Dasar from '../../layouts/Dasar.astro';
+import RegisterEntri from '../../components/RegisterEntri.astro';
+import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, type NamaKoleksi } from '../../lib/koleksi';
+
+export function getStaticPaths() {
+  return NAMA_KOLEKSI.map((koleksi) => ({ params: { koleksi } }));
+}
+
+const { koleksi } = Astro.params as { koleksi: NamaKoleksi };
+const info = KOLEKSI[koleksi];
+const entri = await ambilKoleksi(koleksi);
+---
+
+<Dasar
+  judul={info.label}
+  deskripsi={info.deskripsi}
+  dokumen={`Koleksi ${info.label.toLowerCase()}`}
+  nomor={`SKT-${info.kode}`}
+>
+  <header class="halaman-kepala">
+    <h1 class="judul-kondensed">{info.label}</h1>
+    <p>{info.deskripsi}</p>
+  </header>
+  <section class="bagian" aria-label={`Daftar entri ${info.label.toLowerCase()}`}>
+    <RegisterEntri
+      entri={entri}
+      keterangan={`Semua entri koleksi ${info.label.toLowerCase()}`}
+      kosong={`Belum ada entri di koleksi ini. Tambahkan berkas Markdown ke src/content/${koleksi}.`}
+    />
+  </section>
+</Dasar>
