@@ -1,15 +1,31 @@
 # saktiawan.com
 
-Arsip engineering personal. Astro (statis) + Markdown/MDX, dihosting di Cloudflare Pages.
+Buku catatan Herry Saktiawan. Astro (statis) + Markdown, dihosting di Cloudflare Pages.
 
-## Menambah isi
+## Menambah halaman
 
-Satu entri = satu berkas `.md` di `src/content/<koleksi>/`.
-Koleksi: `proyek`, `tulisan`, `catatan`, `jejak`. Bidang wajib: `title`, `summary`, `date`, `nomor`.
-Beri `placeholder: true` untuk isi contoh (halaman tidak diindeks dan tidak masuk RSS),
-atau `hidden: true` untuk menyembunyikan entri dari build produksi.
+Satu halaman = satu berkas `.md` di `src/content/<koleksi>/`.
+Koleksi: `elektronika`, `it`, `bisnis`, `puisi`, `dongeng`.
 
-Koleksi baru: tambah di `src/content.config.ts` dan `src/lib/koleksi.ts`, lalu buat foldernya.
+Bidang di bagian atas berkas:
+
+    ---
+    title: Judul
+    summary: Satu-dua kalimat (boleh kosong untuk puisi)
+    date: 2026-10-21
+    tags: [pcb, esp32]
+    ditulis: SMA          # opsional, untuk karya lama
+    status: jalan         # opsional: ide | jalan | selesai | mangkrak
+    ---
+
+- Puisi: tiap baris dipertahankan. Pisahkan bait dengan satu baris kosong.
+- Dongeng: huruf pertama paragraf pembuka tampil besar. Bab pakai `## Judul bab`.
+- `placeholder: true` menandai halaman contoh (tidak diindeks, tidak masuk RSS).
+- `hidden: true` menyembunyikan halaman dari build produksi.
+- Hapus semua berkas `contoh-*.md` kalau sudah punya isi asli.
+
+Koleksi baru: tambah di `src/content.config.ts` dan `src/lib/koleksi.ts`, lalu buat foldernya
+dan tambahkan warnanya (`.k-namakoleksi`) di `src/styles/global.css`.
 
 ## Perintah
 
@@ -17,17 +33,7 @@ Koleksi baru: tambah di `src/content.config.ts` dan `src/lib/koleksi.ts`, lalu b
     npm run dev       # http://localhost:4321
     npm run build     # hasil di dist/
 
-## Deploy ke Cloudflare Pages
+## Deploy
 
-Lewat Git (disarankan, tiap push ke `main` otomatis rilis):
-
-1. Push repo ini ke GitHub.
-2. Cloudflare dashboard, Workers & Pages, Create, Pages, Connect to Git.
-3. Build command `npm run build`, output directory `dist`.
-4. Environment variable: `NODE_VERSION` = `22`.
-5. Setelah deploy pertama: Custom domains, tambahkan `saktiawan.com` (dan `www`).
-
-Lewat CLI (direct upload):
-
-    npx wrangler login
-    npm run deploy
+Cloudflare Pages terhubung ke repo GitHub, tiap push ke `main` otomatis rilis.
+Build command `npm run build`, output `dist`, variabel `NODE_VERSION` = `22`.

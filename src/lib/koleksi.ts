@@ -1,27 +1,25 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const KOLEKSI = {
-  proyek: {
-    label: 'Proyek',
-    kode: 'PRJ',
-    deskripsi:
-      'Sistem dan produk yang dikerjakan: elektronika, PCB, perangkat lunak, infrastruktur.',
+  elektronika: {
+    label: 'Elektronika',
+    deskripsi: 'Proyek PCB, rangkaian, dan alat-alat yang disolder sendiri.',
   },
-  tulisan: {
-    label: 'Tulisan',
-    kode: 'TLS',
-    deskripsi: 'Artikel, tutorial, dan analisis teknis yang sudah disusun rapi.',
+  it: {
+    label: 'IT',
+    deskripsi: 'Kode, server, otomasi, dan hal-hal yang rusak lalu diperbaiki.',
   },
-  catatan: {
-    label: 'Catatan',
-    kode: 'CTN',
-    deskripsi: 'Eksperimen singkat, hasil pengukuran, dan temuan di meja kerja.',
+  bisnis: {
+    label: 'Bisnis',
+    deskripsi: 'Dagangan, hitung-hitungan, keputusan, dan salah langkah.',
   },
-  jejak: {
-    label: 'Jejak',
-    kode: 'JJK',
-    deskripsi:
-      'Keputusan, kegagalan, dan proses membangun usaha dan produk dari waktu ke waktu.',
+  puisi: {
+    label: 'Puisi',
+    deskripsi: 'Puisi-puisi yang ditulis waktu muda.',
+  },
+  dongeng: {
+    label: 'Dongeng',
+    deskripsi: 'Dongeng buatan sendiri, ditulis jauh sebelum situs ini ada.',
   },
 } as const;
 
@@ -47,17 +45,26 @@ export async function ambilSemua(): Promise<Entri[]> {
 
 export const urlEntri = (e: Entri) => `/${e.koleksi}/${e.id}`;
 
-const bulan = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-];
+const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 export const tanggalPendek = (d: Date) =>
-  `${String(d.getUTCDate()).padStart(2, '0')} ${bulan[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  `${d.getUTCDate()} ${bulan[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 export const tanggalISO = (d: Date) => d.toISOString().slice(0, 10);
 
 export const STATUS_LABEL = {
-  draf: 'Draf',
-  aktif: 'Aktif',
-  selesai: 'Selesai',
-  arsip: 'Arsip',
+  ide: 'masih ide',
+  jalan: 'lagi jalan',
+  selesai: 'selesai',
+  mangkrak: 'mangkrak',
 } as const;
+
+// Cuplikan untuk kartu: ringkasan kalau ada, kalau tidak (puisi) baris pertama isinya.
+export function cuplikan(e: Entri, maks = 140): string {
+  if (e.data.summary) return e.data.summary;
+  const isi = (e.body ?? '')
+    .split('\n')
+    .map((b) => b.trim())
+    .filter((b) => b && !b.startsWith('#'))
+    .slice(0, 4)
+    .join(e.koleksi === 'puisi' ? '\n' : ' ');
+  return isi.length > maks ? `${isi.slice(0, maks).trimEnd()}...` : isi;
+}

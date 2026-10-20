@@ -1,6 +1,6 @@
 ---
 import Dasar from '../../layouts/Dasar.astro';
-import RegisterEntri from '../../components/RegisterEntri.astro';
+import Kartu from '../../components/Kartu.astro';
 import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, type NamaKoleksi } from '../../lib/koleksi';
 
 export function getStaticPaths() {
@@ -12,21 +12,26 @@ const info = KOLEKSI[koleksi];
 const entri = await ambilKoleksi(koleksi);
 ---
 
-<Dasar
-  judul={info.label}
-  deskripsi={info.deskripsi}
-  dokumen={`Koleksi ${info.label.toLowerCase()}`}
-  nomor={`SKT-${info.kode}`}
->
-  <header class="halaman-kepala">
-    <h1 class="judul-kondensed">{info.label}</h1>
+<Dasar judul={info.label} deskripsi={info.deskripsi}>
+  <header class={`bagian-kepala k-${koleksi}`}>
+    <h1>{info.label}</h1>
     <p>{info.deskripsi}</p>
   </header>
-  <section class="bagian" aria-label={`Daftar entri ${info.label.toLowerCase()}`}>
-    <RegisterEntri
-      entri={entri}
-      keterangan={`Semua entri koleksi ${info.label.toLowerCase()}`}
-      kosong={`Belum ada entri di koleksi ini. Tambahkan berkas Markdown ke src/content/${koleksi}.`}
-    />
+  <section class="bagian" aria-label={`Halaman ${info.label}`}>
+    {
+      entri.length === 0 ? (
+        <p class="kosong">
+          Belum ada halaman. Tambahkan berkas Markdown ke <code>src/content/{koleksi}</code>.
+        </p>
+      ) : (
+        <ul class="tumpukan">
+          {entri.map((e) => (
+            <li>
+              <Kartu entri={e} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </section>
 </Dasar>

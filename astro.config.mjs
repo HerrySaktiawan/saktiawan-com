@@ -8,5 +8,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), // Halaman contoh (berawalan "contoh-") bertanda noindex, jadi tidak masuk sitemap.
+    sitemap({ filter: (url) => !/\/contoh-[^/]+$/.test(url) })],
 });

@@ -6,6 +6,7 @@ import {
   STATUS_LABEL,
   NAMA_KOLEKSI,
   ambilKoleksi,
+  cuplikan,
   tanggalISO,
   tanggalPendek,
 } from '../../lib/koleksi';
@@ -26,76 +27,51 @@ const { entri } = Astro.props;
 const { Content } = await render(entri);
 const { data } = entri;
 const info = KOLEKSI[entri.koleksi];
+const deskripsi = cuplikan(entri, 155).replace(/\s+/g, ' ') || info.deskripsi;
 ---
 
 <Dasar
   judul={data.title}
-  deskripsi={data.summary}
-  dokumen={data.title}
-  nomor={data.nomor}
-  revisi={data.revision}
-  tanggal={data.updated ?? data.date}
+  deskripsi={deskripsi}
   jenis="article"
   diterbitkan={data.date}
   diperbarui={data.updated}
   noindex={data.placeholder}
 >
-  <article>
-    <header class="dok-kepala">
-      <p class="dok-nomor mono">
-        <a href={`/${entri.koleksi}`}>{info.label}</a> / {data.nomor}
-      </p>
-      <h1 class="dok-judul judul-kondensed">{data.title}</h1>
-      <p class="dok-ringkas">{data.summary}</p>
-      <dl class="dok-meta">
-        <div>
-          <dt>Nomor</dt>
-          <dd class="mono">{data.nomor}</dd>
-        </div>
-        <div>
-          <dt>Revisi</dt>
-          <dd class="mono">{data.revision}</dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>{STATUS_LABEL[data.status]}</dd>
-        </div>
-        <div>
-          <dt>Tanggal</dt>
-          <dd class="mono"><time datetime={tanggalISO(data.date)}>{tanggalPendek(data.date)}</time></dd>
-        </div>
-        {
-          data.updated && (
-            <div>
-              <dt>Diperbarui</dt>
-              <dd class="mono"><time datetime={tanggalISO(data.updated)}>{tanggalPendek(data.updated)}</time></dd>
-            </div>
-          )
-        }
-        {
-          data.tags.length > 0 && (
-            <div>
-              <dt>Topik</dt>
-              <dd>{data.tags.join(', ')}</dd>
-            </div>
-          )
-        }
-      </dl>
-    </header>
-
+  <article class={`baca k-${entri.koleksi}`}>
+    <a class="baca-balik" href={`/${entri.koleksi}`}>&larr; {info.label}</a>
+    <h1 class="baca-judul">{data.title}</h1>
+    <p class="baca-meta">
+      <span>
+        ditulis <time datetime={tanggalISO(data.date)}>{tanggalPendek(data.date)}</time>
+      </span>
+      {data.ditulis && <span>aslinya kira-kira: {data.ditulis}</span>}
+      {data.status && <span>{STATUS_LABEL[data.status]}</span>}
+      {data.updated && (
+        <span>
+          diubah <time datetime={tanggalISO(data.updated)}>{tanggalPendek(data.updated)}</time>
+        </span>
+      )}
+    </p>
     {
-      data.placeholder && (
-        <p class="peringatan-contoh">
-          <strong>Isi contoh.</strong> Entri ini hanya memperlihatkan format arsip. Fakta di dalamnya belum
-          dikonfirmasi dan halaman ini tidak diindeks mesin pencari.
+      data.tags.length > 0 && (
+        <p class="baca-tag">
+          {data.tags.map((t) => (
+            <span class="tag">{t}</span>
+          ))}
         </p>
       )
     }
-
-    <div class="dok-isi">
-      <div class="prose">
-        <Content />
-      </div>
+    {
+      data.placeholder && (
+        <p class="peringatan-contoh">
+          Ini halaman contoh, cuma untuk memperlihatkan format. Isinya belum asli dan halaman ini tidak
+          diindeks mesin pencari.
+        </p>
+      )
+    }
+    <div class="prose">
+      <Content />
     </div>
   </article>
 </Dasar>

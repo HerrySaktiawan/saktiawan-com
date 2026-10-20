@@ -2,35 +2,35 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Skema yang sama dipakai semua koleksi supaya satu register bisa
-// menampilkan seluruh entri. Koleksi baru cukup ditambahkan di bawah
-// dan di src/lib/koleksi.ts.
-const entri = z.object({
+// Satu skema untuk semua koleksi, jadi halaman depan bisa menampilkan
+// semuanya bercampur. Koleksi baru: tambahkan di sini dan di src/lib/koleksi.ts.
+const halaman = z.object({
   title: z.string(),
-  summary: z.string(),
+  // Satu-dua kalimat. Untuk puisi boleh dikosongkan, nanti diambil dari baitnya.
+  summary: z.string().default(''),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
-  // Nomor entri tetap (mis. PRJ-001). Dipakai sebagai identitas dokumen.
-  nomor: z.string(),
-  // Huruf revisi dokumen: A, B, C, ...
-  revision: z.string().default('A'),
-  status: z.enum(['draf', 'aktif', 'selesai', 'arsip']).default('draf'),
   tags: z.array(z.string()).default([]),
-  // true = isi contoh/placeholder, belum fakta yang dikonfirmasi.
+  // Untuk karya lama: kapan kira-kira ditulis, mis. "2012" atau "SMA".
+  ditulis: z.string().optional(),
+  // Untuk proyek: sampai mana.
+  status: z.enum(['ide', 'jalan', 'selesai', 'mangkrak']).optional(),
+  // true = isi contoh, belum konten asli.
   placeholder: z.boolean().default(false),
-  // Entri draf tidak ikut dibangun di produksi.
+  // Sembunyikan dari build produksi.
   hidden: z.boolean().default(false),
 });
 
 const buat = (base: string) =>
   defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base }),
-    schema: entri,
+    schema: halaman,
   });
 
 export const collections = {
-  proyek: buat('./src/content/proyek'),
-  tulisan: buat('./src/content/tulisan'),
-  catatan: buat('./src/content/catatan'),
-  jejak: buat('./src/content/jejak'),
+  elektronika: buat('./src/content/elektronika'),
+  it: buat('./src/content/it'),
+  bisnis: buat('./src/content/bisnis'),
+  puisi: buat('./src/content/puisi'),
+  dongeng: buat('./src/content/dongeng'),
 };

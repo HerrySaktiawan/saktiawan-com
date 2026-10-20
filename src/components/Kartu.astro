@@ -1,0 +1,21 @@
+---
+import { KOLEKSI, STATUS_LABEL, cuplikan, tanggalISO, tanggalPendek, urlEntri, type Entri } from '../lib/koleksi';
+
+interface Props {
+  entri: Entri;
+}
+
+const { entri } = Astro.props;
+const info = KOLEKSI[entri.koleksi];
+const { data } = entri;
+---
+
+<a class={`kartu k-${entri.koleksi}`} href={urlEntri(entri)}>
+  <span class="kartu-label">
+    {info.label}{data.status ? `, ${STATUS_LABEL[data.status]}` : ''}
+  </span>
+  <h3 class="kartu-judul">{data.title}</h3>
+  <p class="kartu-isi">{cuplikan(entri)}</p>
+  <time class="kartu-tgl" datetime={tanggalISO(data.date)}>{tanggalPendek(data.date)}</time>
+  {data.placeholder && <span class="kartu-contoh">contoh</span>}
+</a>

@@ -1,70 +1,57 @@
 ---
 import Dasar from '../layouts/Dasar.astro';
-import RegisterEntri from '../components/RegisterEntri.astro';
-import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, ambilSemua, tanggalPendek } from '../lib/koleksi';
+import Kartu from '../components/Kartu.astro';
+import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, ambilSemua } from '../lib/koleksi';
 
 const semua = await ambilSemua();
-const terbaru = semua.slice(0, 8);
+const terbaru = semua.slice(0, 9);
 const jumlah = Object.fromEntries(
   await Promise.all(NAMA_KOLEKSI.map(async (k) => [k, (await ambilKoleksi(k)).length])),
 ) as Record<(typeof NAMA_KOLEKSI)[number], number>;
-// Entri contoh (placeholder) tidak dihitung sebagai isi arsip.
-const nyata = semua.filter((e) => !e.data.placeholder);
-const pembaruan = nyata[0]?.data.updated ?? nyata[0]?.data.date;
 ---
 
 <Dasar
-  judul="Arsip engineering"
-  deskripsi="Arsip kerja Herry Wahyu Saktiawan: proyek elektronika, desain PCB, dan sistem digital, lengkap dengan keputusan dan prosesnya."
-  dokumen="Beranda dan register entri"
-  nomor="SKT-IDX"
+  judul="Catatan"
+  deskripsi="Buku catatan Herry Saktiawan: proyek elektronika, IT, bisnis, serta puisi dan dongeng yang ditulis waktu muda."
 >
-  <section class="hero" aria-labelledby="nama">
-    <h1 id="nama" class="hero-nama">Herry Wahyu Saktiawan</h1>
-    <div class="hero-garis" aria-hidden="true"></div>
-    <div class="hero-isi">
-      <p class="hero-pengantar">
-        Arsip kerja di bidang elektronika, desain PCB, dan sistem digital, dicatat bersama
-        keputusan dan kegagalannya.
-      </p>
-      <dl class="hero-data">
-        <dt>Entri tercatat</dt>
-        <dd class="mono">{nyata.length}</dd>
-        <dt>Koleksi</dt>
-        <dd>{NAMA_KOLEKSI.map((k) => KOLEKSI[k].label.toLowerCase()).join(', ')}</dd>
-        {
-          pembaruan && (
-            <>
-              <dt>Entri terbaru</dt>
-              <dd class="mono">{tanggalPendek(pembaruan)}</dd>
-            </>
-          )
-        }
-      </dl>
-    </div>
+  <section class="hero" aria-labelledby="judul-utama">
+    <p class="hero-atas">buku catatan</p>
+    <h1 id="judul-utama" class="hero-judul">
+      Catatan Herry
+      <svg class="hero-garis" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M3 15 C 60 5, 120 22, 200 11 S 330 6, 397 14" />
+      </svg>
+    </h1>
+    <p class="hero-isi">
+      Campur aduk: elektronika, IT, bisnis, serta puisi dan dongeng yang kutulis waktu muda.
+    </p>
+    <p class="hero-anotasi" aria-hidden="true">
+      <svg viewBox="0 0 60 50" width="54" height="45">
+        <path d="M54 4 C 40 8, 14 14, 8 40 M8 40 L 4 28 M8 40 L 20 34" />
+      </svg>
+      sengaja dicampur, jangan dirapikan
+    </p>
   </section>
 
-  <section class="bagian" aria-labelledby="register">
-    <div class="bagian-kepala">
-      <h2 id="register" class="judul-kondensed">Register entri</h2>
-    </div>
-    <RegisterEntri
-      entri={terbaru}
-      keterangan="Entri terbaru dari semua koleksi, diurutkan dari yang paling baru"
-    />
+  <section class="bagian" aria-labelledby="terbaru">
+    <h2 id="terbaru" class="judul-bagian"><span>Halaman terbaru</span></h2>
+    <ul class="tumpukan">
+      {terbaru.map((e) => <li><Kartu entri={e} /></li>)}
+    </ul>
   </section>
 
-  <section class="bagian" aria-labelledby="cakupan">
-    <div class="bagian-kepala">
-      <h2 id="cakupan" class="judul-kondensed">Isi arsip</h2>
-    </div>
-    <ul class="cakupan">
+  <section class="bagian" aria-labelledby="daftar-isi">
+    <h2 id="daftar-isi" class="judul-bagian"><span>Daftar isi</span></h2>
+    <ul class="daftar-isi">
       {
         NAMA_KOLEKSI.map((k) => (
-          <li>
-            <h3 class="judul-kondensed">{KOLEKSI[k].label}</h3>
+          <li class={`k-${k}`}>
+            <a href={`/${k}`}>
+              <span class="isi-nama">{KOLEKSI[k].label}</span>
+              <span class="isi-titik" aria-hidden="true" />
+              <span class="isi-jumlah">{jumlah[k]} halaman</span>
+            </a>
             <p>{KOLEKSI[k].deskripsi}</p>
-            <a href={`/${k}`}>Lihat {jumlah[k]} entri</a>
           </li>
         ))
       }
