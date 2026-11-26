@@ -261,6 +261,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <script src="data-1.js"></script>
 <script src="data-2.js"></script>
 <script src="data-3.js"></script>
+<script src="soal-tambahan-1.js"></script>
+<script src="soal-tambahan-2.js"></script>
 <script>
 (function () {
   const START = new Date(2026, 10, 25); // 25 November 2026 = hari 1
@@ -278,6 +280,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
   const K = window.KURIKULUM.slice().sort((a, b) => a.day - b.day);
   const byDay = {}; K.forEach(d => byDay[d.day] = d);
+  const TAMBAHAN = window.SOAL_TAMBAHAN || {};
+  K.forEach(d => { if (TAMBAHAN[d.day]) d.soal = d.soal.concat(TAMBAHAN[d.day]); });
+  const SOAL_HARIAN = 10; // jumlah soal per ujian sesi, diambil dari bank sesi itu
 
   // ---------- util ----------
   const $ = id => document.getElementById(id);
@@ -302,8 +307,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   if (!ORANG[orang]) orang = "herry";
   let nilai = lsGet("kasun-nilai", {}); // { "herry-d01": {...} }
   let db = null;
+  // riwayat soal per peserta: { herry: { kunciSoal: [kali keluar, terakhir salah 0/1] } }
+  let riwayat = lsGet("kasun-riwayat", {});
 
   function best(p, day) { const r = nilai[docId(p, day)]; return r ? r.best : null; }
+  const kunciSoal = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  // pertanyaan + jawaban benar, karena beberapa soal memakai kalimat tanya yang sama
+  const idSoal = s => kunciSoal(s[0] + "|" + s[1][s[2]]);
+  const jejak = (p, s) => (riwayat[p] || {})[idSoal(s)] || null;
 
   // ---------- sinkron db ----------
   (async function initDb() {
@@ -461,8 +472,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   function infoUjian(d) {
-    if (d.tryout) return { n: d.tryout.jumlah, menit: d.tryout.menit, ket: "soal acak dari sesi " + d.tryout.dari + "–" + d.tryout.sampai };
-    return { n: d.soal.length, menit: d.soal.length, ket: "soal materi sesi ini" };
+    const bank = poolUjian(d).length;
+    if (d.tryout) return { n: Math.min(d.tryout.jumlah, bank), menit: d.tryout.menit, bank, ket: "diambil dari " + bank + " soal sesi " + d.tryout.dari + "–" + d.tryout.sampai };
+    const n = Math.min(SOAL_HARIAN, bank);
+    return { n, menit: n, bank, ket: "diambil dari bank " + bank + " soal sesi ini" };
+  }
+
+  function poolUjian(d) {
+    if (!d.tryout) return d.soal.map(s => ({ s, day: d.day, bidang: d.bidang }));
+    const pool = [];
+    K.filter(x => !x.tryout && x.day >= d.tryout.dari && x.day <= d.tryout.sampai).forEach(x => x.soal.forEach(s => pool.push({ s, day: x.day, bidang: x.bidang })));
+    return pool;
   }
 
   function renderSkorHari(n) {
@@ -470,7 +490,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const u = infoUjian(d);
     const info = el("div", "info");
     const b1 = el("b", null, (d.tryout ? "Tryout: " : "Ujian harian: ") + u.n + " soal · " + u.menit + " menit");
-    info.append(b1, el("br"), document.createTextNode(u.ket + ". "));
+    const baru = poolUjian(d).filter(x => !jejak(orang, x.s)).length;
+    info.append(b1, el("br"), document.createTextNode(u.ket + "; " + baru + " belum pernah keluar untuk " + ORANG[orang] + ". Soal baru dan soal yang pernah salah keluar lebih dulu. "));
     Object.keys(ORANG).forEach(p => { const r = nilai[docId(p, n)]; info.append(el("span", "pill " + kelas(r ? r.best : null), ORANG[p] + ": " + (r ? r.best + " (" + r.attempts + "×)" : "belum"))); info.append(document.createTextNode(" ")); });
     const go = el("button", "btn btn-navy", "Mulai ujian sebagai " + ORANG[orang]);
     go.addEventListener("click", () => mulaiUjian(n));
@@ -480,24 +501,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   // ---------- ujian (gaya CAT) ----------
   let U = null, timerId = null;
 
-  function siapkanSoal(d) {
-    let daftar;
-    if (d.tryout) {
-      const pool = [];
-      K.filter(x => !x.tryout && x.day >= d.tryout.dari && x.day <= d.tryout.sampai).forEach(x => x.soal.forEach(s => pool.push({ s, day: x.day, bidang: x.bidang })));
-      daftar = acak(pool).slice(0, d.tryout.jumlah);
-    } else {
-      daftar = d.soal.map(s => ({ s, day: d.day, bidang: d.bidang }));
-    }
+  // Urutan pilih: belum pernah keluar → terakhir dijawab salah → paling jarang keluar; seri diacak.
+  function pilihSoal(pool, n, p) {
+    const peringkat = pool.map(x => { const j = jejak(p, x.s); return { x, tier: !j ? 0 : j[1] ? 1 : 2, kali: j ? j[0] : 0, r: Math.random() }; });
+    peringkat.sort((a, b) => a.tier - b.tier || a.kali - b.kali || a.r - b.r);
+    return acak(peringkat.slice(0, n).map(o => o.x));
+  }
+
+  function catatRiwayat(p, soal) {
+    const r = riwayat[p] = riwayat[p] || {};
+    soal.forEach(x => { const k = x.id; r[k] = [((r[k] || [0])[0]) + 1, x.jawab === x.kunci ? 0 : 1]; });
+    lsSet("kasun-riwayat", riwayat);
+  }
+
+  function siapkanSoal(d, p) {
+    const daftar = pilihSoal(poolUjian(d), infoUjian(d).n, p);
     return daftar.map(({ s, day, bidang }) => {
       const urut = acak([0, 1, 2, 3]);
-      return { q: s[0], opsi: urut.map(i => s[1][i]), kunci: urut.indexOf(s[2]), e: s[3], day, bidang, jawab: null, ragu: false };
+      return { id: idSoal(s), q: s[0], opsi: urut.map(i => s[1][i]), kunci: urut.indexOf(s[2]), e: s[3], day, bidang, jawab: null, ragu: false };
     });
   }
 
   function mulaiUjian(n) {
     const d = byDay[n]; const u = infoUjian(d);
-    U = { day: n, soal: siapkanSoal(d), i: 0, sisa: u.menit * 60, konfirm: false, orang };
+    U = { day: n, soal: siapkanSoal(d, orang), i: 0, sisa: u.menit * 60, konfirm: false, orang };
     clearInterval(timerId);
     timerId = setInterval(() => { U.sisa--; renderTimer(); if (U.sisa <= 0) selesai(); }, 1000);
     tampil("v-quiz"); renderUjian();
@@ -573,6 +600,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const H = U; U = null;
     const benar = H.soal.filter(x => x.jawab === x.kunci).length;
     const skor = Math.round(benar / H.soal.length * 100);
+    catatRiwayat(H.orang, H.soal);
     const prevOrang = orang; orang = H.orang;
     renderHasil(H, benar, skor);
     await simpanNilai(H.day, skor, H.soal.length);
