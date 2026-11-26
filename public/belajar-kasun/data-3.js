@@ -11,6 +11,7 @@ KURIKULUM.push({
 <table>
 <tr><th>Aturan</th><th>Tentang</th></tr>
 <tr><td>UU 6/2014 jo. UU 3/2024</td><td>Desa</td></tr>
+<tr><td>PP 16/2026</td><td>Pelaksanaan UU Desa (mengganti PP 43/2014)</td></tr>
 <tr><td>Permendagri 83/2015 jo. 67/2017</td><td>Pengangkatan & pemberhentian perangkat desa</td></tr>
 <tr><td>Permendagri 84/2015</td><td>SOTK pemerintah desa</td></tr>
 <tr><td>Permendagri 110/2016</td><td>BPD</td></tr>

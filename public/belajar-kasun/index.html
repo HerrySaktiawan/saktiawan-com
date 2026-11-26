@@ -245,7 +245,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div id="jadwal"></div>
     </section>
 
-    <p class="catatan">Satu sesi materi kira-kira 25 menit: baca materi, hafalkan kotak kuning, lalu ujian 10 soal. Kalau satu hari terlewat, kerjakan sesinya di hari kejar (12 dan 14 Des). Nilai Herry dan Gilang tersimpan bersama di halaman ini, dan yang ditampilkan adalah nilai terbaik tiap sesi; ujian boleh diulang kapan saja.</p>
+    <p class="catatan">Satu sesi materi kira-kira 25 menit: baca materi, hafalkan kotak kuning, lalu ujian 10 soal. Kalau satu hari terlewat, kerjakan sesinya di hari kejar (12 Des). Tanggal 14 Des khusus latihan soal prediksi (sesi 31). Nilai Herry dan Gilang tersimpan bersama di halaman ini, dan yang ditampilkan adalah nilai terbaik tiap sesi; ujian boleh diulang kapan saja.</p>
   </div>
 
   <!-- Materi -->
@@ -263,6 +263,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <script src="data-3.js"></script>
 <script src="soal-tambahan-1.js"></script>
 <script src="soal-tambahan-2.js"></script>
+<script src="soal-prediksi.js"></script>
 <script>
 (function () {
   const START = new Date(2026, 10, 25); // 25 November 2026 = hari 1
@@ -271,7 +272,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const RENCANA = [
     [1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12],
     [13, 14], [15, 16], [17, 18], [19, 20], [21], [22], [23, 24],
-    [25, 26], [27, 29], [28], [], [30], [], []
+    [25, 26], [27, 29], [28], [], [30], [31], []
   ];
   const JML = RENCANA.length;
   const hariSesi = {}; RENCANA.forEach((s, i) => s.forEach(n => hariSesi[n] = i + 1));
@@ -282,6 +283,33 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const byDay = {}; K.forEach(d => byDay[d.day] = d);
   const TAMBAHAN = window.SOAL_TAMBAHAN || {};
   K.forEach(d => { if (TAMBAHAN[d.day]) d.soal = d.soal.concat(TAMBAHAN[d.day]); });
+  // Soal prediksi masuk ke bank sesinya, ditandai, dan menjadi bank Sesi 31 (di luar papan 30 sesi).
+  const PREDIKSI = window.SOAL_PREDIKSI || {};
+  K.forEach(d => { (PREDIKSI[d.day] || []).forEach(s => { s.prediksi = true; d.soal.push(s); }); });
+  byDay[31] = {
+    day: 31, bidang: "Prediksi", judul: "Latihan soal prediksi: pola yang sering keluar",
+    tryout: { prediksi: true, jumlah: 30, menit: 35 }, soal: [],
+    materi: `
+<p>Sesi ini berisi soal dengan pola yang <b>paling sering muncul</b> di kumpulan soal ujian perangkat desa, ditambah pembaruan aturan tahun 2026. Soal yang sama juga ada di bank sesinya masing-masing dengan label <b>Sering keluar</b>.</p>
+<h3>Pola yang berulang di soal ujian perangkat desa</h3>
+<ul>
+<li>Bagian khusus <b>Kepala Dusun</b>: peran sebagai pamong, pengayom, dan pelayan; loyalitas kepada Kades; disiplin; ajaran kepemimpinan Ki Hajar Dewantara.</li>
+<li>Unsur perangkat desa dan tugas tiap Kaur/Kasi, dengan bentuk soal <b>KECUALI</b>.</li>
+<li>Larangan bagi Kades dan perangkat desa: partai politik, rangkap jabatan, kampanye.</li>
+<li>Keuangan desa: ADD, Dana Desa, siltap, aturan 70/30.</li>
+<li>Bahasa Indonesia: <b>peribahasa</b>, kalimat langsung, kata baku.</li>
+</ul>
+<h3>Pembaruan 2026: PP No. 16 Tahun 2026</h3>
+<ul>
+<li>Menjadi aturan pelaksana UU Desa yang baru dan <b>mencabut PP 43/2014</b> beserta perubahannya (PP 47/2015, PP 11/2019).</li>
+<li>Kades dan BPD: <b>8 tahun</b>, paling banyak <b>2 kali</b>. RPJM Desa <b>8 tahun</b>, RKP Desa <b>1 tahun</b>.</li>
+<li>Pilkades serentak bergelombang paling banyak <b>4 kali dalam 8 tahun</b>, biayanya dari <b>APBD kabupaten</b>.</li>
+<li>Siltap: Kades <b>120%</b>, Sekdes <b>110%</b>, perangkat lain termasuk Kasun <b>100%</b> gaji pokok PNS golongan II/a.</li>
+<li>Belanja APBDes paling sedikit <b>70%</b> untuk pemerintahan, pembangunan, pembinaan, dan pemberdayaan; paling banyak <b>30%</b> untuk siltap, tunjangan, dan operasional.</li>
+<li>PNS yang menjabat perangkat desa diberi masa transisi <b>2 tahun</b>.</li>
+</ul>
+<p><b>Hati-hati:</b> beberapa situs latihan soal menulis bahwa perangkat desa kini diangkat Bupati, atau bahwa pilkades memakai e-voting. Klaim ini tidak ditemukan di ringkasan PP 16/2026 yang lain. Untuk Ngawi, pegang Perbup 103/2022: perangkat desa diangkat dengan <b>Keputusan Kepala Desa</b> setelah rekomendasi Camat.</p>`
+  };
   const SOAL_HARIAN = 10; // jumlah soal per ujian sesi, diambil dari bank sesi itu
 
   // ---------- util ----------
@@ -317,18 +345,55 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const jejak = (p, s) => (riwayat[p] || {})[idSoal(s)] || null;
 
   // ---------- sinkron db ----------
+  // gabungkan nilai dari server dengan nilai lokal yang belum sempat terkirim
+  function gabungNilai(baru) {
+    Object.keys(nilai).forEach(k => { if (!baru[k] || (nilai[k].best || 0) > (baru[k].best || 0)) baru[k] = nilai[k]; });
+    nilai = baru; lsSet("kasun-nilai", nilai);
+    renderHome(); if (!$("v-day").hidden && aktifHari) renderSkorHari(aktifHari);
+  }
+
+  // Di saktiawan.com nilai disimpan lewat API Worker (kasun-api), bukan database claude.ai.
+  const API = /(^|\.)saktiawan\.com$/.test(location.hostname) ? "api/" : null;
+  async function api(path, body) {
+    const r = await fetch(API + path, body ? { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  async function tarikApi() {
+    try {
+      const { docs } = await api("nilai");
+      const baru = {};
+      Object.keys(docs).forEach(k => { const v = docs[k]; if (v && ORANG[v.person] && typeof v.day === "number") baru[k] = v; });
+      gabungNilai(baru);
+      $("sync").textContent = "Nilai Herry dan Gilang tersinkron.";
+    } catch (e) { $("sync").textContent = "Nilai bersama belum bisa dimuat; nilai disimpan di perangkat ini."; }
+  }
+  async function tarikRiwayat() {
+    for (const p of Object.keys(ORANG)) {
+      try {
+        const r = riwayat[p] = riwayat[p] || {};
+        const srv = await api("riwayat/" + p);
+        Object.keys(srv).forEach(k => { if (!r[k] || srv[k][0] > r[k][0]) r[k] = srv[k]; });
+      } catch (e) {}
+    }
+    lsSet("kasun-riwayat", riwayat);
+  }
+
   (async function initDb() {
     try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    if (!db && API) {
+      await tarikApi(); tarikRiwayat();
+      setInterval(() => { if (!document.hidden) tarikApi(); }, 30000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) { tarikApi(); tarikRiwayat(); } });
+      return;
+    }
     if (!db) { $("sync").textContent = "Nilai disimpan di perangkat ini saja (penyimpanan bersama tidak tersedia di tampilan ini)."; return; }
     const t = setTimeout(() => { $("sync").textContent = "Nilai bersama belum bisa dimuat. Yang tampil mungkin belum terbaru."; }, 10000);
     db.collection("nilai").onSnapshot(snap => {
       const baru = {};
       snap.docs.forEach(d => { const v = d.data(); if (v && ORANG[v.person] && typeof v.day === "number") baru[d.id] = v; });
-      // gabungkan dengan nilai lokal yang belum sempat terkirim
-      Object.keys(nilai).forEach(k => { if (!baru[k] || (nilai[k].best || 0) > (baru[k].best || 0)) baru[k] = nilai[k]; });
-      nilai = baru; lsSet("kasun-nilai", nilai);
+      gabungNilai(baru);
       if (!snap.metadata.fromCache) { clearTimeout(t); $("sync").textContent = "Nilai Herry dan Gilang tersinkron."; }
-      renderHome(); if (!$("v-day").hidden && aktifHari) renderSkorHari(aktifHari);
     }, err => { clearTimeout(t); $("sync").textContent = "Nilai bersama tidak bisa dimuat; nilai disimpan di perangkat ini."; });
   })();
 
@@ -337,6 +402,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const lama = nilai[id] || { person: orang, day, best: 0, attempts: 0 };
     const rec = { person: orang, day, best: Math.max(lama.best || 0, skor), last: skor, total, attempts: (lama.attempts || 0) + 1, updated: new Date().toISOString() };
     nilai[id] = rec; lsSet("kasun-nilai", nilai);
+    if (!db && API) {
+      try { nilai[id] = await api("nilai/" + id, rec); lsSet("kasun-nilai", nilai); }
+      catch (e) { $("sync").textContent = "Nilai belum terkirim ke penyimpanan bersama; tersimpan di perangkat ini."; }
+    }
     if (db) {
       try { await db.collection("nilai").doc(id).set(rec); }
       catch (e) { $("sync").textContent = e && e.code === "quota_exceeded" ? "Penyimpanan bersama penuh; nilai disimpan di perangkat ini." : "Nilai belum terkirim ke penyimpanan bersama; tersimpan di perangkat ini."; }
@@ -448,7 +517,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const back = el("button", "btn btn-ghost", "← Kembali ke jadwal"); back.addEventListener("click", () => { aktifHari = null; tampil("v-home"); renderHome(); });
     const nav = el("div"); nav.style.display = "flex"; nav.style.gap = "8px";
     const prev = el("button", "btn btn-ghost", "‹ Sesi " + (n - 1)); prev.disabled = n <= 1; prev.addEventListener("click", () => bukaHari(n - 1));
-    const next = el("button", "btn btn-ghost", "Sesi " + (n + 1) + " ›"); next.disabled = n >= 30; next.addEventListener("click", () => bukaHari(n + 1));
+    const next = el("button", "btn btn-ghost", "Sesi " + (n + 1) + " ›"); next.disabled = !byDay[n + 1]; next.addEventListener("click", () => bukaHari(n + 1));
     nav.append(prev, next); top.append(back, nav); v.append(top);
 
     const h = el("div", "materi-h");
@@ -473,7 +542,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   function infoUjian(d) {
     const bank = poolUjian(d).length;
-    if (d.tryout) return { n: Math.min(d.tryout.jumlah, bank), menit: d.tryout.menit, bank, ket: "diambil dari " + bank + " soal sesi " + d.tryout.dari + "–" + d.tryout.sampai };
+    if (d.tryout) return { n: Math.min(d.tryout.jumlah, bank), menit: d.tryout.menit, bank, ket: "diambil dari " + bank + (d.tryout.prediksi ? " soal prediksi" : " soal sesi " + d.tryout.dari + "–" + d.tryout.sampai) };
     const n = Math.min(SOAL_HARIAN, bank);
     return { n, menit: n, bank, ket: "diambil dari bank " + bank + " soal sesi ini" };
   }
@@ -481,6 +550,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function poolUjian(d) {
     if (!d.tryout) return d.soal.map(s => ({ s, day: d.day, bidang: d.bidang }));
     const pool = [];
+    if (d.tryout.prediksi) { K.forEach(x => x.soal.forEach(s => { if (s.prediksi) pool.push({ s, day: x.day, bidang: x.bidang }); })); return pool; }
     K.filter(x => !x.tryout && x.day >= d.tryout.dari && x.day <= d.tryout.sampai).forEach(x => x.soal.forEach(s => pool.push({ s, day: x.day, bidang: x.bidang })));
     return pool;
   }
@@ -512,13 +582,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const r = riwayat[p] = riwayat[p] || {};
     soal.forEach(x => { const k = x.id; r[k] = [((r[k] || [0])[0]) + 1, x.jawab === x.kunci ? 0 : 1]; });
     lsSet("kasun-riwayat", riwayat);
+    if (!db && API) api("riwayat/" + p, r).catch(() => {});
   }
 
   function siapkanSoal(d, p) {
     const daftar = pilihSoal(poolUjian(d), infoUjian(d).n, p);
     return daftar.map(({ s, day, bidang }) => {
       const urut = acak([0, 1, 2, 3]);
-      return { id: idSoal(s), q: s[0], opsi: urut.map(i => s[1][i]), kunci: urut.indexOf(s[2]), e: s[3], day, bidang, jawab: null, ragu: false };
+      return { id: idSoal(s), prediksi: !!s.prediksi, q: s[0], opsi: urut.map(i => s[1][i]), kunci: urut.indexOf(s[2]), e: s[3], day, bidang, jawab: null, ragu: false };
     });
   }
 
@@ -547,7 +618,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
     const cat = el("div", "cat");
     const box = el("div", "soal");
-    const nomor = el("div", "nomor"); nomor.append(el("span", null, "Soal " + (U.i + 1) + " dari " + U.soal.length), el("span", null, S.bidang));
+    const nomor = el("div", "nomor"); nomor.append(el("span", null, "Soal " + (U.i + 1) + " dari " + U.soal.length), el("span", null, (S.prediksi ? "★ Sering keluar · " : "") + S.bidang));
     box.append(nomor, el("div", "q", S.q));
     const ops = el("div", "opsi");
     S.opsi.forEach((o, k) => {
@@ -637,7 +708,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     H.soal.forEach((x, k) => {
       const ok = x.jawab === x.kunci;
       const c = el("div", "rv" + (ok ? "" : " salah"));
-      if (d.tryout) c.append(el("div", "src", "Sesi " + x.day + " · " + x.bidang));
+      if (d.tryout || x.prediksi) c.append(el("div", "src", (x.prediksi ? "★ Sering keluar · " : "") + "Sesi " + x.day + " · " + x.bidang));
       c.append(el("div", "q", (k + 1) + ". " + x.q));
       const a = el("div", "a");
       a.append(el("span", "benar", "Jawaban benar: " + "ABCD"[x.kunci] + ". " + x.opsi[x.kunci]));

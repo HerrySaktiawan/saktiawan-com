@@ -81,7 +81,7 @@ SOAL_TAMBAHAN[6] = [
 ];
 
 SOAL_TAMBAHAN[8] = [
-  ["Peraturan Pemerintah pelaksana UU Desa adalah …", ["PP No. 43 Tahun 2014 dan perubahannya", "PP No. 11 Tahun 2021", "PP No. 72 Tahun 2021", "PP No. 24 Tahun 2009"], 0, "Aturan pelaksana UU Desa: PP 43/2014 jo. PP 47/2015 jo. PP 11/2019. PP 11/2021 mengatur BUMDes."],
+  ["Sebelum diganti PP No. 16 Tahun 2026, peraturan pemerintah pelaksana UU Desa adalah …", ["PP No. 43 Tahun 2014 dan perubahannya", "PP No. 11 Tahun 2021", "PP No. 72 Tahun 2021", "PP No. 24 Tahun 2009"], 0, "PP 43/2014 jo. PP 47/2015 jo. PP 11/2019 kini dicabut dan diganti PP 16/2026. PP 11/2021 mengatur BUMDes."],
   ["Menurut UU Desa, Pemerintahan Desa adalah …", ["Kepala Desa dibantu perangkat desa", "penyelenggaraan urusan pemerintahan dan kepentingan masyarakat setempat", "BPD dan Kepala Desa", "kantor desa beserta pegawainya"], 1, "Pemerintahan Desa = penyelenggaraannya. Pemerintah Desa = Kades dibantu perangkat desa."],
   ["Pengelolaan pasar desa dan jalan desa termasuk jenis kewenangan desa …", ["berdasarkan hak asal-usul", "lokal berskala desa", "yang ditugaskan pemerintah pusat", "absolut pemerintah"], 1, "Urusan yang dampaknya lokal dan dikelola desa sendiri, seperti pasar desa, adalah kewenangan lokal berskala desa."],
   ["Pemkab meminta desa membantu pendataan program kabupaten di wilayahnya. Ini termasuk kewenangan desa …", ["berdasarkan hak asal-usul", "lokal berskala desa", "yang ditugaskan oleh pemerintah daerah", "yang bersifat absolut"], 2, "Pasal 19 UU Desa: kewenangan yang ditugaskan oleh Pemerintah, Pemda provinsi, atau Pemda kabupaten/kota."],

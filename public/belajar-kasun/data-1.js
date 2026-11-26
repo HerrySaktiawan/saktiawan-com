@@ -297,7 +297,7 @@ KURIKULUM.push({
 <ul>
 <li><b>UU No. 6 Tahun 2014</b> tentang Desa (disahkan 15 Januari 2014).</li>
 <li>Diubah oleh UU No. 6 Tahun 2023 (penetapan Perppu Cipta Kerja) dan perubahan kedua <b>UU No. 3 Tahun 2024</b>.</li>
-<li>Aturan pelaksana: PP 43/2014 jo. PP 47/2015 jo. PP 11/2019.</li>
+<li>Aturan pelaksana terbaru: <b>PP No. 16 Tahun 2026</b>, yang mencabut PP 43/2014 jo. PP 47/2015 jo. PP 11/2019.</li>
 <li><b>15 Januari</b> diperingati sebagai <b>Hari Desa Nasional</b>.</li>
 </ul>
 <h3>Pengertian penting (Pasal 1)</h3>
