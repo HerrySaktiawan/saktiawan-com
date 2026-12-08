@@ -1079,3 +1079,220 @@ a {
     animation: none !important;
   }
 }
+
+/* ---------- Tema tenang (menimpa gaya buku catatan di atas) ---------- */
+
+:root {
+  --meja: #f6f5f1;
+  --kertas: #f6f5f1;
+  --tinta: #2b2d2f;
+  --tinta-2: #6b6e72;
+  --garis: #e1dfd8;
+  --aksen: #3f6b5e;
+  --aksen-muda: #e6eeea;
+}
+
+.meja {
+  padding: 0;
+}
+
+.halaman {
+  --kiri: 1.25rem;
+  --kanan: 1.25rem;
+  max-width: 44rem;
+  background-image: none;
+  box-shadow: none;
+}
+
+.halaman::before,
+.halaman::after {
+  display: none;
+}
+
+.kepala {
+  border-bottom: 1px solid var(--garis);
+  padding-top: 1rem;
+}
+
+.merek {
+  font-family: var(--judul);
+  font-size: 1.1rem;
+  font-weight: 700;
+  transform: none;
+  margin-bottom: 0.6rem;
+}
+
+.tab {
+  padding: 0.5rem 0.6rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--tinta-2);
+  transform: none;
+}
+
+.tab:hover {
+  color: var(--tinta);
+  transform: none;
+}
+
+.tab[aria-current='page'] {
+  background: none;
+  padding: 0.5rem 0.6rem;
+  color: var(--tinta);
+  border-bottom-color: var(--aksen);
+}
+
+.tab[aria-current='page']::before {
+  display: none;
+}
+
+.hero-atas {
+  font-family: var(--judul);
+  font-size: 0.9rem;
+  color: var(--tinta-2);
+  transform: none;
+}
+
+/* Hari ini */
+.hi-judul {
+  font-size: clamp(1.9rem, 1.4rem + 2.5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hi .judul-bagian span,
+.hi-bagian .judul-bagian span {
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hi-bagian .judul-bagian {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.hi input[type='text'],
+.hi input[type='password'],
+.hi-timer input[type='text'],
+.hi-durasi select,
+.hi-tombol,
+.hi-baris,
+.hi-timer {
+  border: 1px solid var(--garis);
+  border-radius: 0.6rem;
+}
+
+.hi-baris {
+  background: #fff;
+}
+
+.hi-tombol {
+  background: #fff;
+  font-weight: 500;
+}
+
+.hi-tombol:hover:not(:disabled) {
+  background: var(--aksen-muda);
+}
+
+.hi-utama {
+  background: var(--aksen);
+  border-color: var(--aksen);
+  color: #fff;
+}
+
+.hi-utama:hover:not(:disabled) {
+  background: #335a4e;
+}
+
+.hi-pelan {
+  border-color: transparent;
+  background: none;
+}
+
+.hi button:focus-visible,
+.hi input:focus-visible,
+.hi select:focus-visible,
+.hi summary:focus-visible,
+.hi-timer button:focus-visible,
+.hi-timer input:focus-visible {
+  outline-color: var(--aksen);
+}
+
+.hi-timer {
+  background: #fff;
+  border-width: 1px;
+}
+
+.hi-timer::backdrop {
+  background: rgba(246, 245, 241, 0.92);
+}
+
+.kaki {
+  border-top: 1px solid var(--garis);
+}
+
+/* Satu keluarga huruf, jarak lebih rapat */
+.kosong,
+.prose,
+.baca {
+  font-family: var(--judul);
+}
+
+.hi .kosong {
+  margin: 0 0 0.75rem;
+  color: var(--tinta-2);
+  font-size: 0.95rem;
+}
+
+.kaki,
+.kaki span,
+.kaki a {
+  font-family: var(--judul);
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+  text-decoration: none;
+  transform: none;
+}
+
+.kaki a:hover {
+  color: var(--tinta);
+  text-decoration: underline;
+}
+
+.hi-bagian {
+  margin-bottom: 1.5rem;
+}
+
+.hi-bagian .judul-bagian small {
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+
+.hi summary {
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.hi details[open] > summary {
+  color: var(--tinta);
+}
+
+.hi-durasi {
+  color: var(--tinta-2);
+}
+
+.hi summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 1.1rem;
+  font-size: 0.8rem;
+}
+
+.hi details[open] > summary::before {
+  content: '▾';
+}
