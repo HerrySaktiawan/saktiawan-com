@@ -43,7 +43,7 @@ export async function ambilSemua(): Promise<Entri[]> {
   return hasil.flat().sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export const urlEntri = (e: Entri) => `/${e.koleksi}/${e.id}`;
+export const urlEntri = (e: Entri) => `/arsip/${e.koleksi}/${e.id}`;
 
 const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 export const tanggalPendek = (d: Date) =>

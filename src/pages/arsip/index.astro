@@ -1,0 +1,60 @@
+---
+import Dasar from '../../layouts/Dasar.astro';
+import Kartu from '../../components/Kartu.astro';
+import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, ambilSemua } from '../../lib/koleksi';
+
+const semua = await ambilSemua();
+const terbaru = semua.slice(0, 9);
+const jumlah = Object.fromEntries(
+  await Promise.all(NAMA_KOLEKSI.map(async (k) => [k, (await ambilKoleksi(k)).length])),
+) as Record<(typeof NAMA_KOLEKSI)[number], number>;
+---
+
+<Dasar
+  judul="Arsip"
+  deskripsi="Arsip tulisan Herry Saktiawan: proyek elektronika, IT, bisnis, serta puisi dan dongeng yang ditulis waktu muda."
+>
+  <section class="hero" aria-labelledby="judul-utama">
+    <p class="hero-atas">arsip</p>
+    <h1 id="judul-utama" class="hero-judul">
+      Arsip Herry
+      <svg class="hero-garis" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M3 15 C 60 5, 120 22, 200 11 S 330 6, 397 14" />
+      </svg>
+    </h1>
+    <p class="hero-isi">
+      Campur aduk: elektronika, IT, bisnis, serta puisi dan dongeng yang kutulis waktu muda.
+    </p>
+    <p class="hero-anotasi" aria-hidden="true">
+      <svg viewBox="0 0 60 50" width="54" height="45">
+        <path d="M54 4 C 40 8, 14 14, 8 40 M8 40 L 4 28 M8 40 L 20 34" />
+      </svg>
+      sengaja dicampur, jangan dirapikan
+    </p>
+  </section>
+
+  <section class="bagian" aria-labelledby="terbaru">
+    <h2 id="terbaru" class="judul-bagian"><span>Halaman terbaru</span></h2>
+    <ul class="tumpukan">
+      {terbaru.map((e) => <li><Kartu entri={e} /></li>)}
+    </ul>
+  </section>
+
+  <section class="bagian" aria-labelledby="daftar-isi">
+    <h2 id="daftar-isi" class="judul-bagian"><span>Daftar isi</span></h2>
+    <ul class="daftar-isi">
+      {
+        NAMA_KOLEKSI.map((k) => (
+          <li class={`k-${k}`}>
+            <a href={`/arsip/${k}`}>
+              <span class="isi-nama">{KOLEKSI[k].label}</span>
+              <span class="isi-titik" aria-hidden="true" />
+              <span class="isi-jumlah">{jumlah[k]} halaman</span>
+            </a>
+            <p>{KOLEKSI[k].deskripsi}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Dasar>

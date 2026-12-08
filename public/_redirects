@@ -1,0 +1,10 @@
+/elektronika /arsip/elektronika 301
+/elektronika/* /arsip/elektronika/:splat 301
+/it /arsip/it 301
+/it/* /arsip/it/:splat 301
+/bisnis /arsip/bisnis 301
+/bisnis/* /arsip/bisnis/:splat 301
+/puisi /arsip/puisi 301
+/puisi/* /arsip/puisi/:splat 301
+/dongeng /arsip/dongeng 301
+/dongeng/* /arsip/dongeng/:splat 301

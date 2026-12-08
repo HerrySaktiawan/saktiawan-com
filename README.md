@@ -1,8 +1,21 @@
 # saktiawan.com
 
-Buku catatan Herry Saktiawan. Astro (statis) + Markdown, dihosting di Cloudflare Pages.
+Alat pribadi Herry (halaman "Hari ini") plus arsip tulisan lama di `/arsip`.
+Astro (statis) + Markdown + satu Pages Function, dihosting di Cloudflare Pages.
 
-## Menambah halaman
+## Hari ini (sinkron antar perangkat)
+
+Halaman depan menyimpan data di localStorage dulu, lalu sinkron ke `/api/sync`
+(`functions/api/sync.ts`, tabel D1 `butir`). Setup sekali di Cloudflare:
+
+1. D1: buat database (mis. `saktiawan-hariini`), jalankan isi `migrations/0001_butir.sql` di konsol D1.
+2. Pages > saktiawan-com > Settings > Bindings: tambah D1 dengan nama variabel `DB`.
+3. Settings > Variables and secrets: tambah secret `TOKEN` (string acak panjang, mis. `openssl rand -hex 32`).
+4. Redeploy, lalu di tiap perangkat buka Hari ini > Sinkron antar perangkat > tempel token.
+
+Lokal: isi `.dev.vars` dengan `TOKEN=...`, lalu `npm run build` dan `npx wrangler pages dev dist --d1=DB`.
+
+## Menambah halaman arsip
 
 Satu halaman = satu berkas `.md` di `src/content/<koleksi>/`.
 Koleksi: `elektronika`, `it`, `bisnis`, `puisi`, `dongeng`.

@@ -5,7 +5,6 @@ import '@fontsource-variable/literata/wght-italic.css';
 import '@fontsource-variable/caveat/index.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
-import { NAMA_KOLEKSI, KOLEKSI } from '../lib/koleksi';
 
 interface Props {
   judul: string;
@@ -30,14 +29,16 @@ const NAMA = 'Herry Wahyu Saktiawan';
 // (Cloudflare Pages menyajikan /halaman untuk halaman.html).
 const jalur = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') || '/';
 const beranda = jalur === '/';
-const judulLengkap = beranda ? 'Catatan Herry Saktiawan | saktiawan.com' : `${judul} | saktiawan.com`;
+const judulLengkap = beranda ? 'Hari ini | saktiawan.com' : `${judul} | saktiawan.com`;
 const kanonik = new URL(jalur, Astro.site).href;
 
 const menu = [
-  ...NAMA_KOLEKSI.map((k) => ({ href: `/${k}`, label: KOLEKSI[k].label, kelas: `k-${k}` })),
+  { href: '/', label: 'Hari ini', kelas: 'k-hariini' },
+  { href: '/arsip', label: 'Arsip', kelas: 'k-arsip' },
   { href: '/tentang', label: 'Tentang', kelas: 'k-tentang' },
 ];
-const aktif = (href: string) => jalur === href || jalur.startsWith(`${href}/`);
+const aktif = (href: string) =>
+  href === '/' ? jalur === '/' : jalur === href || jalur.startsWith(`${href}/`);
 
 const penulis = { '@type': 'Person', name: NAMA, url: 'https://saktiawan.com' };
 const jsonLd =
@@ -116,7 +117,7 @@ const jsonLd =
         </main>
 
         <footer class="kaki">
-          <span>Buku catatan {NAMA}</span>
+          <span>{NAMA}</span>
           <a href="/rss.xml">umpan RSS</a>
         </footer>
       </div>

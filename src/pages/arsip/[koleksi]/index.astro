@@ -1,7 +1,7 @@
 ---
-import Dasar from '../../layouts/Dasar.astro';
-import Kartu from '../../components/Kartu.astro';
-import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, type NamaKoleksi } from '../../lib/koleksi';
+import Dasar from '../../../layouts/Dasar.astro';
+import Kartu from '../../../components/Kartu.astro';
+import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, type NamaKoleksi } from '../../../lib/koleksi';
 
 export function getStaticPaths() {
   return NAMA_KOLEKSI.map((koleksi) => ({ params: { koleksi } }));

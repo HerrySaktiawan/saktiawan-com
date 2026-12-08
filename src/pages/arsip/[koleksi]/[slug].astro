@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import Dasar from '../../layouts/Dasar.astro';
+import Dasar from '../../../layouts/Dasar.astro';
 import {
   KOLEKSI,
   STATUS_LABEL,
@@ -9,7 +9,7 @@ import {
   cuplikan,
   tanggalISO,
   tanggalPendek,
-} from '../../lib/koleksi';
+} from '../../../lib/koleksi';
 
 export async function getStaticPaths() {
   const hasil = await Promise.all(
@@ -39,7 +39,7 @@ const deskripsi = cuplikan(entri, 155).replace(/\s+/g, ' ') || info.deskripsi;
   noindex={data.placeholder}
 >
   <article class={`baca k-${entri.koleksi}`}>
-    <a class="baca-balik" href={`/${entri.koleksi}`}>&larr; {info.label}</a>
+    <a class="baca-balik" href={`/arsip/${entri.koleksi}`}>&larr; {info.label}</a>
     <h1 class="baca-judul">{data.title}</h1>
     <p class="baca-meta">
       <span>

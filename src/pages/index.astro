@@ -1,60 +1,92 @@
 ---
 import Dasar from '../layouts/Dasar.astro';
-import Kartu from '../components/Kartu.astro';
-import { KOLEKSI, NAMA_KOLEKSI, ambilKoleksi, ambilSemua } from '../lib/koleksi';
-
-const semua = await ambilSemua();
-const terbaru = semua.slice(0, 9);
-const jumlah = Object.fromEntries(
-  await Promise.all(NAMA_KOLEKSI.map(async (k) => [k, (await ambilKoleksi(k)).length])),
-) as Record<(typeof NAMA_KOLEKSI)[number], number>;
 ---
 
 <Dasar
-  judul="Catatan"
-  deskripsi="Buku catatan Herry Saktiawan: proyek elektronika, IT, bisnis, serta puisi dan dongeng yang ditulis waktu muda."
+  judul="Hari ini"
+  deskripsi="Alat pribadi Herry: tangkap pikiran, pilih maksimal tiga hal untuk hari ini, lalu fokus dengan timer."
+  noindex
 >
-  <section class="hero" aria-labelledby="judul-utama">
-    <p class="hero-atas">buku catatan</p>
-    <h1 id="judul-utama" class="hero-judul">
-      Catatan Herry
-      <svg class="hero-garis" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M3 15 C 60 5, 120 22, 200 11 S 330 6, 397 14" />
-      </svg>
-    </h1>
-    <p class="hero-isi">
-      Campur aduk: elektronika, IT, bisnis, serta puisi dan dongeng yang kutulis waktu muda.
-    </p>
-    <p class="hero-anotasi" aria-hidden="true">
-      <svg viewBox="0 0 60 50" width="54" height="45">
-        <path d="M54 4 C 40 8, 14 14, 8 40 M8 40 L 4 28 M8 40 L 20 34" />
-      </svg>
-      sengaja dicampur, jangan dirapikan
-    </p>
+  <section class="hi" aria-labelledby="hi-judul">
+    <p class="hero-atas" id="hi-tanggal">hari ini</p>
+    <h1 id="hi-judul" class="hi-judul">Satu hal dulu.</h1>
+
+    <form id="hi-tangkap" class="hi-tangkap" autocomplete="off">
+      <label class="hi-sr" for="hi-teks">Tangkap pikiran</label>
+      <input
+        id="hi-teks"
+        type="text"
+        maxlength="300"
+        enterkeyhint="done"
+        placeholder="Ada apa di kepala? Ketik, Enter, lanjut."
+      />
+      <button type="submit" class="hi-tombol hi-utama">Simpan</button>
+    </form>
+
+    <section class="hi-bagian" aria-labelledby="hi-h-hari">
+      <h2 id="hi-h-hari" class="judul-bagian"><span>Fokus hari ini</span> <small id="hi-hitung">0/3</small></h2>
+      <p id="hi-hari-kosong" class="kosong">
+        Belum ada. Pilih sampai tiga dari inbox di bawah. Tiga sudah cukup.
+      </p>
+      <ol id="hi-hari" class="hi-daftar"></ol>
+      <label class="hi-durasi">
+        Timer
+        <select id="hi-durasi">
+          <option value="5">5 menit</option>
+          <option value="15" selected>15 menit</option>
+          <option value="25">25 menit</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="hi-bagian" aria-labelledby="hi-h-inbox">
+      <h2 id="hi-h-inbox" class="judul-bagian"><span>Inbox</span></h2>
+      <p id="hi-inbox-kosong" class="kosong">Kosong. Kepala boleh ringan.</p>
+      <ul id="hi-inbox" class="hi-daftar"></ul>
+    </section>
+
+    <section class="hi-bagian">
+      <details>
+        <summary id="hi-selesai-judul">Sudah selesai hari ini</summary>
+        <ul id="hi-selesai" class="hi-daftar"></ul>
+      </details>
+    </section>
+
+    <section class="hi-bagian">
+      <details class="hi-sinkron">
+        <summary>Sinkron antar perangkat</summary>
+        <p class="hi-kecil">
+          Tempel token rahasia sekali di tiap perangkat. Tanpa token, data hanya di perangkat ini.
+        </p>
+        <form id="hi-token-form" class="hi-tangkap" autocomplete="off">
+          <label class="hi-sr" for="hi-token">Token sinkron</label>
+          <input id="hi-token" type="password" placeholder="Token" autocomplete="off" />
+          <button type="submit" class="hi-tombol">Simpan token</button>
+        </form>
+      </details>
+      <p id="hi-status" class="hi-kecil" role="status" aria-live="polite"></p>
+    </section>
   </section>
 
-  <section class="bagian" aria-labelledby="terbaru">
-    <h2 id="terbaru" class="judul-bagian"><span>Halaman terbaru</span></h2>
-    <ul class="tumpukan">
-      {terbaru.map((e) => <li><Kartu entri={e} /></li>)}
-    </ul>
-  </section>
-
-  <section class="bagian" aria-labelledby="daftar-isi">
-    <h2 id="daftar-isi" class="judul-bagian"><span>Daftar isi</span></h2>
-    <ul class="daftar-isi">
-      {
-        NAMA_KOLEKSI.map((k) => (
-          <li class={`k-${k}`}>
-            <a href={`/${k}`}>
-              <span class="isi-nama">{KOLEKSI[k].label}</span>
-              <span class="isi-titik" aria-hidden="true" />
-              <span class="isi-jumlah">{jumlah[k]} halaman</span>
-            </a>
-            <p>{KOLEKSI[k].deskripsi}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <dialog id="hi-timer" class="hi-timer" aria-labelledby="hi-timer-tugas">
+    <p class="hi-kecil">Fokus pada</p>
+    <h2 id="hi-timer-tugas" class="hi-timer-tugas"></h2>
+    <p id="hi-timer-waktu" class="hi-timer-waktu" role="timer">00:00</p>
+    <p id="hi-timer-info" class="hi-kecil" aria-live="polite"></p>
+    <div class="hi-aksi hi-timer-aksi">
+      <button type="button" id="hi-timer-selesai" class="hi-tombol hi-utama">Selesai</button>
+      <button type="button" id="hi-timer-tambah" class="hi-tombol">+5 menit</button>
+      <button type="button" id="hi-timer-berhenti" class="hi-tombol hi-pelan">Berhenti</button>
+    </div>
+    <form id="hi-timer-pikiran-form" class="hi-tangkap" autocomplete="off">
+      <label class="hi-sr" for="hi-timer-pikiran">Pikiran lain</label>
+      <input id="hi-timer-pikiran" type="text" maxlength="300" placeholder="Pikiran lain? Parkir di sini." />
+      <button type="submit" class="hi-tombol">Parkir</button>
+    </form>
+    <p id="hi-timer-catat" class="hi-kecil" aria-live="polite"></p>
+  </dialog>
 </Dasar>
+
+<script>
+  import '../scripts/hariini.ts';
+</script>

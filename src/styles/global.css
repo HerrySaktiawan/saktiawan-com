@@ -34,6 +34,8 @@
 .k-puisi       { --w: #fbdadb; --t: var(--merah); }
 .k-dongeng     { --w: #e5dcfb; --t: var(--ungu); }
 .k-tentang     { --w: #e6e6e1; --t: var(--tinta); }
+.k-arsip       { --w: #e6e6e1; --t: var(--tinta); }
+.k-hariini     { --w: #fbf0a0; --t: var(--kuning-tua); }
 
 *,
 *::before,
@@ -870,5 +872,210 @@ a {
   .halaman::after,
   .tab-baris {
     display: none;
+  }
+}
+
+/* ---------- Hari ini ---------- */
+
+.hi {
+  padding: clamp(1.5rem, 5vw, 3rem) 0 2rem;
+  max-width: 40rem;
+}
+
+.hi-judul {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 1.5rem + 4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hi-tangkap {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 2rem;
+}
+
+.hi input[type='text'],
+.hi input[type='password'],
+.hi-timer input[type='text'],
+.hi-durasi select {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  color: var(--tinta);
+  background: #fff;
+  border: 1.5px solid var(--tinta);
+  border-radius: 0.5rem;
+}
+
+.hi-tombol {
+  min-height: 2.9rem;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tinta);
+  background: var(--kertas);
+  border: 1.5px solid var(--tinta);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.hi-tombol:hover:not(:disabled) {
+  background: var(--kuning);
+}
+
+.hi-tombol:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hi-utama {
+  background: var(--kuning);
+}
+
+.hi-pelan {
+  border-color: var(--tinta-2);
+  color: var(--tinta-2);
+  font-weight: 400;
+}
+
+.hi button:focus-visible,
+.hi input:focus-visible,
+.hi select:focus-visible,
+.hi summary:focus-visible,
+.hi-timer button:focus-visible,
+.hi-timer input:focus-visible {
+  outline: 3px solid var(--biru);
+  outline-offset: 2px;
+}
+
+.hi-bagian {
+  margin: 0 0 2rem;
+}
+
+.hi-bagian .judul-bagian {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.5vw, 1.9rem);
+}
+
+.hi-bagian .judul-bagian small {
+  font-family: var(--mono);
+  font-size: 0.5em;
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+
+.hi-daftar {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hi-baris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border: 1.5px solid var(--tinta);
+  border-radius: 0.5rem;
+}
+
+.hi-teks {
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
+
+.hi-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hi-durasi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+
+.hi-durasi select {
+  flex: none;
+  min-height: 2.4rem;
+}
+
+.hi summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.hi-kecil {
+  margin: 0.4rem 0;
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+
+.hi-timer {
+  width: min(32rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  color: var(--tinta);
+  background: var(--kertas);
+  border: 2px solid var(--tinta);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.hi-timer::backdrop {
+  background: rgba(42, 45, 51, 0.85);
+}
+
+.hi-timer-tugas {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.hi-timer-waktu {
+  margin: 0.5rem 0;
+  font-family: var(--mono);
+  font-size: clamp(3.5rem, 18vw, 5.5rem);
+  line-height: 1;
+}
+
+.hi-timer-aksi {
+  justify-content: center;
+  margin: 1rem 0 1.25rem;
+}
+
+.hi-timer .hi-tangkap {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi * {
+    transition: none !important;
+    animation: none !important;
   }
 }
