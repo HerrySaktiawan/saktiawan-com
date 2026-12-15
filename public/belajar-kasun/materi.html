@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Materi Kasun Ngawi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Ringkasan materi untuk dibaca sekali jalan: semua materi sesi dalam satu halaman, urut 5 materi ujian tulis Perbup Ngawi 103/2022. */
+:root {
+  --bg: #F1F2EE;
+  --surface: #FFFFFF;
+  --sunken: #E6E8E1;
+  --ink: #172133;
+  --muted: #586274;
+  --line: #D3D7CD;
+  --navy: #1E3A6E;
+  --navy-ink: #FFFFFF;
+  --kuning: #F4C400;
+  --kuning-ink: #1A1500;
+  --ok: #1F7A45;
+  --ok-soft: #D7EEDF;
+  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141B; --surface: #171D27; --sunken: #0C1016; --ink: #E7EAF0; --muted: #98A2B3; --line: #283142;
+    --navy: #8DB0F2; --navy-ink: #0B1220; --ok: #5BD08A; --ok-soft: #173826;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141B; --surface: #171D27; --sunken: #0C1016; --ink: #E7EAF0; --muted: #98A2B3; --line: #283142;
+  --navy: #8DB0F2; --navy-ink: #0B1220; --ok: #5BD08A; --ok-soft: #173826;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 0 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--navy); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
+
+.pita { background: var(--kuning); color: var(--kuning-ink); }
+.pita .wrap { padding-block: 18px 16px; }
+.pita a { color: var(--kuning-ink); font-size: 14px; font-weight: 600; }
+.pita h1 { margin: 6px 0 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(34px, 7vw, 56px); line-height: .9; text-transform: uppercase; }
+.pita p { margin: 8px 0 0; font-size: 14px; font-weight: 500; max-width: 62ch; }
+
+.alat { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.alat .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.seg { display: inline-flex; background: var(--sunken); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--navy); color: var(--navy-ink); }
+.cari { flex: 1 1 180px; min-width: 0; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); }
+.progres { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+section { margin-top: 28px; }
+.sec-h { border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sec-h h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: .02em; }
+.sec-h span { font-size: 13px; color: var(--muted); }
+
+.prioritas { background: var(--navy); color: var(--navy-ink); border-radius: var(--r); padding: 18px 20px; margin-top: 20px; }
+.prioritas h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 800; font-size: 26px; text-transform: uppercase; }
+.prioritas p { margin: 0 0 10px; font-size: 14px; opacity: .9; }
+.prioritas ol { margin: 0; padding-left: 22px; }
+.prioritas li { margin-bottom: 4px; }
+.prioritas a { color: var(--navy-ink); font-weight: 600; }
+.prioritas small { opacity: .8; }
+
+.daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.daftar a { text-decoration: none; display: flex; gap: 8px; }
+.daftar a:hover span { text-decoration: underline; }
+.daftar .cek { color: var(--ok); width: 14px; flex: none; }
+
+.topik { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); margin-top: 14px; min-width: 0; }
+.topik.sudah { border-left: 4px solid var(--ok); }
+.topik-h { padding: 14px 20px 0; display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.topik-h h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.05; }
+.topik-h .bidang { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.tandai { flex: none; display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; color: var(--muted); border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 12px; }
+.tandai[aria-pressed="true"] { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+.isi { padding: 0 20px 18px; }
+.isi p, .isi li { max-width: 68ch; }
+.isi h3 { font-family: var(--font-display); font-weight: 800; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; margin: 20px 0 6px; color: var(--navy); }
+.isi .tbl { overflow-x: auto; }
+.isi table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.isi th, .isi td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+.isi th { background: var(--sunken); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.isi pre { background: var(--sunken); padding: 12px; border-radius: 8px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; }
+.hafalan { margin: 14px 20px 18px; background: var(--kuning); color: var(--kuning-ink); border-radius: 8px; padding: 12px 16px; }
+.hafalan b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 17px; text-transform: uppercase; margin-bottom: 4px; }
+.hafalan ul { margin: 0; padding-left: 20px; columns: 2 240px; column-gap: 24px; }
+.hafalan li { break-inside: avoid; margin-bottom: 3px; font-weight: 600; }
+body.mode-hafal .isi { display: none; }
+body.mode-hafal .topik-h { padding-bottom: 0; }
+.kosong { color: var(--muted); font-size: 14px; margin-top: 16px; }
+.catatan { font-size: 13px; color: var(--muted); margin-top: 28px; }
+.atas { display: inline-block; margin-top: 10px; font-size: 13px; }
+</style>
+
+<header class="pita">
+  <div class="wrap">
+    <a href="./">← Kembali ke Belajar Kasun</a>
+    <h1>Materi Ujian Kasun</h1>
+    <p>Semua materi dalam satu halaman, urut 5 materi ujian tulis Perbup Ngawi 103/2022: Pancasila, UUD 1945, Pengetahuan Pemerintahan Desa, Bahasa Indonesia, dan Pengetahuan Umum. <span id="sisa"></span></p>
+  </div>
+</header>
+
+<div class="alat">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Tampilan">
+      <button id="m-lengkap" aria-pressed="true">Materi lengkap</button>
+      <button id="m-hafal" aria-pressed="false">Hafalan saja</button>
+    </div>
+    <input id="cari" class="cari" type="search" placeholder="Cari: siltap, BPD, Camat, peribahasa…" aria-label="Cari materi">
+    <span class="progres" id="progres"></span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="prioritas" id="prioritas">
+    <h2>Waktu mepet? Baca urut ini</h2>
+    <p>Yang paling banyak keluar dan paling dekat dengan jabatan Kasun ada di atas. Kalau tinggal 1–2 jam, pakai tombol <b>Hafalan saja</b> dan baca semua kotak kuning.</p>
+    <ol id="urutan"></ol>
+  </div>
+
+  <section>
+    <div class="sec-h"><h2>Daftar isi</h2><span>Centang hijau = sudah dibaca</span></div>
+    <ul class="daftar" id="daftar"></ul>
+  </section>
+
+  <div id="isi"></div>
+  <p class="kosong" id="kosong" hidden>Tidak ada materi yang cocok dengan pencarian ini.</p>
+
+  <p class="catatan">Materi diambil dari 30 sesi Belajar Kasun. Untuk latihan soal, kembali ke <a href="./">halaman utama</a>. Tanda "sudah dibaca" hanya tersimpan di peramban ini. Malam sebelum ujian: tidur cukup, siapkan KTP dan kartu peserta, datang lebih awal. Peserta yang tidak hadir dinyatakan gugur dan tidak bisa diwakilkan.</p>
+</main>
+
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
+<script src="data-3.js"></script>
+<script>
+(function () {
+  const UJIAN = new Date(2026, 11, 16);
+  // Urutan bidang mengikuti materi ujian tulis Perbup Ngawi 103/2022, lalu bekal wawancara.
+  const BIDANG = ["Pancasila", "UUD 1945", "Pemerintahan Desa", "Bahasa Indonesia", "Pengetahuan Umum", "Sikap & Wawancara"];
+  const LABEL = { "Pemerintahan Desa": "Pengetahuan Pemerintahan Desa", "Sikap & Wawancara": "Bonus: sikap dan wawancara" };
+  // Urutan baca saat waktu mepet: jabatan Kasun dan aturan Ngawi dulu, lalu Pemdes, baru materi umum.
+  const PRIORITAS = [
+    [11, "jabatan yang kamu lamar"], [12, "aturan seleksi yang sedang kamu jalani"], ["pp2026", "aturan terbaru, rawan jadi soal"],
+    [9, "larangan Kades & perangkat sering keluar"], [10, "soal KECUALI tugas Kaur/Kasi"], [15, "siltap, 70/30"],
+    [8], [13], [16], [2, "sila ke berapa?"], [4], [23, "kata baku"], [26, "Ngawi & Jatim"]
+  ];
+
+  // Materi pembaruan 2026 (sama dengan Sesi 31 di halaman utama).
+  const PP2026 = {
+    day: "pp2026", bidang: "Pemerintahan Desa", judul: "Pembaruan 2026: PP No. 16 Tahun 2026",
+    materi: `
+<ul>
+<li>Menjadi aturan pelaksana UU Desa yang baru dan <b>mencabut PP 43/2014</b> beserta perubahannya (PP 47/2015, PP 11/2019).</li>
+<li>Kades dan BPD: <b>8 tahun</b>, paling banyak <b>2 kali</b>. RPJM Desa <b>8 tahun</b>, RKP Desa <b>1 tahun</b>.</li>
+<li>Pilkades serentak bergelombang paling banyak <b>4 kali dalam 8 tahun</b>, biayanya dari <b>APBD kabupaten</b>.</li>
+<li>Siltap: Kades <b>120%</b>, Sekdes <b>110%</b>, perangkat lain termasuk Kasun <b>100%</b> gaji pokok PNS golongan II/a.</li>
+<li>Belanja APBDes paling sedikit <b>70%</b> untuk pemerintahan, pembangunan, pembinaan, dan pemberdayaan; paling banyak <b>30%</b> untuk siltap, tunjangan, dan operasional.</li>
+<li>PNS yang menjabat perangkat desa diberi masa transisi <b>2 tahun</b>. Desa persiapan paling lama <b>3 tahun</b>.</li>
+</ul>
+<h3>Pola soal yang sering berulang</h3>
+<ul>
+<li>Bagian khusus <b>Kepala Dusun</b>: peran sebagai pamong, pengayom, dan pelayan; loyalitas kepada Kades; disiplin; ajaran kepemimpinan Ki Hajar Dewantara.</li>
+<li>Unsur perangkat desa dan tugas tiap Kaur/Kasi, dengan bentuk soal <b>KECUALI</b>.</li>
+<li>Larangan bagi Kades dan perangkat desa: partai politik, rangkap jabatan, kampanye.</li>
+<li>Keuangan desa: ADD, Dana Desa, siltap, aturan 70/30.</li>
+<li>Bahasa Indonesia: <b>peribahasa</b>, kalimat langsung, kata baku.</li>
+</ul>
+<p><b>Hati-hati:</b> beberapa situs latihan soal menulis bahwa perangkat desa kini diangkat Bupati. Untuk Ngawi, pegang Perbup 103/2022: perangkat desa diangkat dengan <b>Keputusan Kepala Desa</b> setelah rekomendasi Camat.</p>`,
+    hafalan: ["PP 16/2026 cabut PP 43/2014", "Kades & BPD 8 th, maks 2 periode", "Pilkades: maks 4 gelombang / 8 th, APBD kab", "Siltap: Kades 120%, Sekdes 110%, Kasun 100% gapok II/a", "APBDes: ≥70% kegiatan, ≤30% siltap & operasional", "Transisi PNS 2 th; desa persiapan 3 th"]
+  };
+
+  const topik = window.KURIKULUM.filter(k => !k.tryout && k.materi).sort((a, b) => a.day - b.day);
+  const iPemdes = topik.findIndex(k => k.day === 12);
+  topik.splice(iPemdes + 1, 0, PP2026);
+  const byId = {}; topik.forEach(t => byId[t.day] = t);
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const KUNCI = "kasun-materi-dibaca";
+  let dibaca = {};
+  try { dibaca = JSON.parse(localStorage.getItem(KUNCI)) || {}; } catch (e) {}
+  const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(dibaca)); } catch (e) {} };
+
+  const sisa = Math.round((UJIAN - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  $("sisa").textContent = sisa === 1 ? "Ujian besok, Rabu 16 Des 2026. Kamu bisa." : sisa === 0 ? "Hari ini ujian. Tenang, baca kotak kuning saja." : sisa > 1 ? "Ujian Rabu, 16 Des 2026 (" + sisa + " hari lagi)." : "";
+
+  // Urutan prioritas
+  PRIORITAS.forEach(([id, ket]) => {
+    const t = byId[id]; if (!t) return;
+    const li = el("li"); const a = el("a", null, t.judul); a.href = "#t-" + t.day; li.append(a);
+    if (ket) li.append(" ", el("small", null, "· " + ket));
+    $("urutan").append(li);
+  });
+
+  // Daftar isi dan isi materi per bidang
+  const kartu = {}; const linkDaftar = {};
+  BIDANG.forEach(b => {
+    const daftarB = topik.filter(t => t.bidang === b); if (!daftarB.length) return;
+    const sec = el("section"); sec.dataset.bidang = b;
+    const h = el("div", "sec-h"); h.append(el("h2", null, LABEL[b] || b), el("span", null, daftarB.length + " topik")); sec.append(h);
+    daftarB.forEach(t => {
+      const art = el("article", "topik"); art.id = "t-" + t.day;
+      const head = el("div", "topik-h");
+      const jd = el("div"); jd.append(el("div", "bidang", typeof t.day === "number" ? "Sesi " + t.day : "Tambahan"), el("h3", null, t.judul));
+      const btn = el("button", "tandai"); btn.type = "button";
+      btn.addEventListener("click", () => { dibaca[t.day] = !dibaca[t.day]; if (!dibaca[t.day]) delete dibaca[t.day]; simpan(); segarkan(); });
+      head.append(jd, btn); art.append(head);
+      const isi = el("div", "isi"); isi.innerHTML = t.materi;
+      isi.querySelectorAll("table").forEach(tb => { const w = el("div", "tbl"); tb.replaceWith(w); w.append(tb); });
+      art.append(isi);
+      if (t.hafalan && t.hafalan.length) {
+        const hf = el("div", "hafalan"); hf.append(el("b", null, "Hafalkan"));
+        const ul = el("ul"); t.hafalan.forEach(x => ul.append(el("li", null, x))); hf.append(ul); art.append(hf);
+      }
+      const atas = el("a", "atas", "↑ Daftar isi"); atas.href = "#daftar"; art.querySelector(".isi").append(atas);
+      art._teks = (t.judul + " " + isi.textContent + " " + (t.hafalan || []).join(" ")).toLowerCase();
+      art._btn = btn; kartu[t.day] = art; sec.append(art);
+
+      const li = el("li"); const a = el("a"); a.href = "#t-" + t.day;
+      const c = el("span", "cek"); a.append(c, el("span", null, t.judul)); li.append(a); $("daftar").append(li);
+      linkDaftar[t.day] = { li, c };
+    });
+    $("isi").append(sec);
+  });
+
+  function segarkan() {
+    let n = 0;
+    topik.forEach(t => {
+      const s = !!dibaca[t.day]; if (s) n++;
+      kartu[t.day].classList.toggle("sudah", s);
+      kartu[t.day]._btn.setAttribute("aria-pressed", s);
+      kartu[t.day]._btn.textContent = s ? "✓ Sudah dibaca" : "Tandai dibaca";
+      linkDaftar[t.day].c.textContent = s ? "✓" : "";
+    });
+    $("progres").textContent = n + "/" + topik.length + " dibaca";
+  }
+  segarkan();
+
+  // Mode tampilan
+  function mode(hafal) {
+    document.body.classList.toggle("mode-hafal", hafal);
+    $("m-lengkap").setAttribute("aria-pressed", !hafal);
+    $("m-hafal").setAttribute("aria-pressed", hafal);
+    try { localStorage.setItem("kasun-materi-mode", hafal ? "hafal" : "lengkap"); } catch (e) {}
+  }
+  $("m-lengkap").addEventListener("click", () => mode(false));
+  $("m-hafal").addEventListener("click", () => mode(true));
+  try { if (localStorage.getItem("kasun-materi-mode") === "hafal") mode(true); } catch (e) {}
+
+  // Pencarian
+  $("cari").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    let ada = 0;
+    topik.forEach(t => { const cocok = !q || kartu[t.day]._teks.includes(q); kartu[t.day].hidden = !cocok; if (cocok) ada++; });
+    document.querySelectorAll("#isi section").forEach(s => { s.hidden = !s.querySelector(".topik:not([hidden])"); });
+    $("prioritas").hidden = !!q;
+    $("kosong").hidden = ada > 0;
+  });
+})();
+</script>
